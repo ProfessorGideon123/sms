@@ -1,13 +1,13 @@
 import { Navigate, Route, Routes } from "react-router-dom";
-import HomePage from "./pages/HomePage";
 import LoginPage from "./pages/LoginPage";
+import HomePage from "./pages/HomePage";
 import AppLayout from "./components/AppLayout";
-import OverviewPage from "./pages/OverviewPage";
-import DepartmentsPage from "./pages/DepartmentsPage";
-import EmployeesPage from "./pages/EmployeesPage";
-import SalariesPage from "./pages/SalariesPage";
+import DashboardPage from "./pages/DashboardPage";
+import ProductsPage from "./pages/ProductsPage";
+import WarehousesPage from "./pages/WarehousesPage";
+import TransactionsPage from "./pages/TransactionsPage";
 import ReportsPage from "./pages/ReportsPage";
-import { EpmsProvider } from "./context/EpmsContext";
+import { SmsProvider } from "./context/SmsContext";
 
 function App() {
   return (
@@ -18,16 +18,16 @@ function App() {
       <Route
         path="/app"
         element={
-          <EpmsProvider>
+          <SmsProvider>
             <AppLayout />
-          </EpmsProvider>
+          </SmsProvider>
         }
       >
         <Route index element={<Navigate to="overview" replace />} />
-        <Route path="overview" element={<OverviewPage />} />
-        <Route path="departments" element={<DepartmentsPage />} />
-        <Route path="employees" element={<EmployeesPage />} />
-        <Route path="salaries" element={<SalariesPage />} />
+        <Route path="overview" element={<DashboardPage />} />
+        <Route path="products" element={<ProductsPage />} />
+        <Route path="warehouses" element={<WarehousesPage />} />
+        <Route path="transactions" element={<TransactionsPage />} />
         <Route path="reports" element={<ReportsPage />} />
       </Route>
 

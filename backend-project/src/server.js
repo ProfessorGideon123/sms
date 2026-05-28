@@ -5,11 +5,11 @@ const session = require("express-session");
 const dotenv = require("dotenv");
 
 const authRoutes = require("./routes/auth.routes");
-const departmentRoutes = require("./routes/department.routes");
-const employeeRoutes = require("./routes/employee.routes");
-const salaryRoutes = require("./routes/salary.routes");
+const productRoutes = require("./routes/product.routes");
+const warehouseRoutes = require("./routes/warehouse.routes");
+const transactionRoutes = require("./routes/transaction.routes");
 const reportRoutes = require("./routes/report.routes");
-const { seedDefaultDepartments } = require("./seed/defaultDepartments");
+const weatherRoutes = require("./routes/weather.routes");
 
 dotenv.config();
 
@@ -24,7 +24,7 @@ app.use(
 app.use(express.json());
 app.use(
   session({
-    secret: process.env.SESSION_SECRET || "epms-secret",
+    secret: process.env.SESSION_SECRET || "sms-secret",
     resave: false,
     saveUninitialized: false,
     cookie: {
@@ -34,22 +34,22 @@ app.use(
 );
 
 app.get("/api/health", (req, res) => {
-  res.json({ ok: true, message: "EPMS API is running" });
+  res.json({ ok: true, message: "SMS API is running" });
 });
 
 app.use("/api/auth", authRoutes);
-app.use("/api/departments", departmentRoutes);
-app.use("/api/employees", employeeRoutes);
-app.use("/api/salaries", salaryRoutes);
+app.use("/api/products", productRoutes);
+app.use("/api/warehouses", warehouseRoutes);
+app.use("/api/transactions", transactionRoutes);
 app.use("/api/reports", reportRoutes);
+app.use("/api/weather", weatherRoutes);
 
 const PORT = process.env.PORT || 5000;
-const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/epms";
+const MONGO_URI = process.env.MONGO_URI || "mongodb://127.0.0.1:27017/sms";
 
 mongoose
   .connect(MONGO_URI)
-  .then(async () => {
-    await seedDefaultDepartments();
+  .then(() => {
     app.listen(PORT, () => {
       console.log(`Server running on port ${PORT}`);
     });

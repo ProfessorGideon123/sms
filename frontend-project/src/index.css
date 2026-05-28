@@ -20,39 +20,6 @@ body {
   place-items: center;
 }
 
-.auth-layout {
-  min-height: 100vh;
-  display: grid;
-  grid-template-columns: 1.1fr 1fr;
-}
-
-.auth-side {
-  background: radial-gradient(circle at 20% 20%, #1d4ed8, #1e3a8a);
-  color: #e5e7eb;
-  padding: 64px 44px;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-.auth-side h1 {
-  color: white;
-  margin: 0 0 8px;
-  font-size: 3rem;
-}
-
-.auth-side p {
-  margin: 0 0 22px;
-  color: #cbd5e1;
-}
-
-.auth-side ul {
-  margin: 0;
-  padding-left: 18px;
-  display: grid;
-  gap: 10px;
-}
-
 .card {
   background: rgba(255, 255, 255, 0.88);
   border: 1px solid #dbe4ef;
@@ -69,13 +36,29 @@ body {
   box-shadow: 0 12px 28px rgba(15, 23, 42, 0.09);
 }
 
-.auth-card {
-  width: min(460px, 92vw);
+.card.auth-card {
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
 }
 
-h2,
-h3 {
-  margin-top: 0;
+.auth-form-entrance {
+  animation: formEntrance 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+@keyframes formEntrance {
+  0% {
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(-5px) scale(1.01);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
 }
 
 .grid {
@@ -103,13 +86,19 @@ button {
 input:focus,
 select:focus {
   outline: none;
-  border-color: #2563eb;
-  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+  border-color: #059669;
+  box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
+}
+
+input:focus + label,
+input:not(:placeholder-shown) + label {
+  transform: translateY(-1.5rem) scale(0.85);
+  color: #059669;
 }
 
 button {
   cursor: pointer;
-  background: linear-gradient(135deg, #1d4ed8, #1e40af);
+  background: linear-gradient(135deg, #059669, #065f46);
   color: white;
   border: none;
 }
@@ -131,6 +120,7 @@ button:active {
 
 .ghost:hover {
   filter: none;
+  transform: translateY(-1px);
 }
 
 .row-between {
@@ -182,8 +172,8 @@ td {
 }
 
 thead th {
-  background: #eef2ff;
-  color: #1e3a8a;
+  background: #ecfdf5;
+  color: #065f46;
   position: sticky;
   top: 0;
 }
@@ -196,6 +186,7 @@ tbody tr:hover {
   background: #f8fafc;
 }
 
+/* Animations */
 .fade-in {
   animation: fadeIn 0.5s ease both;
 }
@@ -229,6 +220,37 @@ tbody tr:hover {
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+/* Pulse animation for icons */
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.6;
+  }
+}
+
+/* Input glow on focus */
+input:focus {
+  animation: inputGlow 0.3s ease;
+}
+
+@keyframes inputGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
+  }
+  70% {
+    box-shadow: 0 0 0 6px rgba(5, 150, 105, 0.2);
+  }
+  100% {
+    box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.15);
   }
 }
 

@@ -1,5 +1,5 @@
 const express = require("express");
-const Department = require("../models/Department");
+const Warehouse = require("../models/Warehouse");
 const { requireAuth } = require("../middleware/auth.middleware");
 
 const router = express.Router();
@@ -7,14 +7,14 @@ const router = express.Router();
 router.use(requireAuth);
 
 router.get("/", async (req, res) => {
-  const departments = await Department.find().sort({ departmentCode: 1 });
-  res.json(departments);
+  const warehouses = await Warehouse.find().sort({ warehouseCode: 1 });
+  res.json(warehouses);
 });
 
 router.post("/", async (req, res) => {
   try {
-    const department = await Department.create(req.body);
-    res.status(201).json(department);
+    const warehouse = await Warehouse.create(req.body);
+    res.status(201).json(warehouse);
   } catch (error) {
     res.status(400).json({ message: error.message });
   }
